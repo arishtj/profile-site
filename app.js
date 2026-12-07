@@ -1,82 +1,46 @@
 (() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.querySelector('.nav');
-  toggle?.addEventListener('click', () => {
-    const open = nav?.dataset.open !== 'true';
-    if (nav) nav.dataset.open = String(open);
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
-  const walkthrough = document.querySelector('[data-walkthrough]');
-  if (walkthrough) {
-    const status = walkthrough.querySelector('[data-walk-status]');
-    const button = walkthrough.querySelector('[data-walk-next]');
-    const labels = [...walkthrough.querySelectorAll('[data-walk-label]')];
-    const steps = [
-      ['Simulate an outage','The demo outage is simulated. Next, reroute traffic.'],
-      ['Reroute traffic','Traffic is rerouted in the walkthrough. Next, confirm recovery.'],
-      ['Confirm recovery','Recovery is confirmed in this demo. Reset it when ready.']
-    ];
-    let step = 0;
-    button?.addEventListener('click', () => {
-      if (step === 3) {
-        status.textContent = 'Ready. This text-only walkthrough is illustrative and is not connected to a cluster.';
-        button.textContent = steps[0][0]; step = 0;
-      } else if (step === 0) {
-        status.textContent = steps[0][1]; button.textContent = steps[1][0]; step = 1;
-      } else if (step === 1) {
-        status.textContent = steps[1][1]; button.textContent = steps[2][0]; step = 2;
-      } else if (step === 2) {
-        status.textContent = steps[2][1]; button.textContent = 'Reset demo'; step = 3;
-      } else {
-        status.textContent = 'Ready. This text-only walkthrough is illustrative and is not connected to a cluster.';
-        button.textContent = steps[0][0]; step = 0;
-      }
-      walkthrough.dataset.step = String(step);
-      labels.forEach((label,i) => i === Math.min(step,3) ? label.setAttribute('aria-current','step') : label.removeAttribute('aria-current'));
-    });
-  }
-
-  const portrait = document.querySelector('.portrait-wrap');
-  const portraitDepth = portrait?.querySelector('.portrait-depth');
-  const eyeLayers = portrait?.querySelectorAll('.eye-gaze');
-  if (portrait && portraitDepth && eyeLayers?.length && !reduced && matchMedia('(pointer:fine)').matches) {
+  const stage = document.querySelector('[data-portrait]');
+  const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  if (stage) {
     let frame = 0;
-    portrait.addEventListener('pointermove', e => {
-      const r = portrait.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
+    const props = ['--rx','--ry','--tx','--ty'];
+    function reset() {
+      cancelAnimationFrame(frame);
+      stage.removeAttribute('data-active');
+      for (const prop of props) stage.style.removeProperty(prop);
+    }
+    stage.addEventListener('pointermove', event => {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      const box = stage.getBoundingClientRect();
+      const x = Math.min(1, Math.max(-1, (event.clientX - box.left) / box.width * 2 - 1));
+      const y = Math.min(1, Math.max(-1, (event.clientY - box.top) / box.height * 2 - 1));
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        portrait.style.setProperty('--gaze-x', `${x * 5.6}px`);
-        portrait.style.setProperty('--gaze-y', `${y * 2.4}px`);
-        portraitDepth.style.setProperty('--head-x', `${x * 3.2}px`);
-        portraitDepth.style.setProperty('--head-y', `${y * 1.3}px`);
-        portraitDepth.style.setProperty('--head-turn', `${x * 2.4}deg`);
-        portraitDepth.style.setProperty('--shadow-x', `${x * 3}px`);
-        portraitDepth.style.setProperty('--rim-alpha', `${0.07 + Math.abs(x) * 0.035}`);
+        stage.setAttribute('data-active', '');
+        stage.style.setProperty('--rx', (-5 * y).toFixed(2) + 'deg');
+        stage.style.setProperty('--ry', (8 * x).toFixed(2) + 'deg');
+        stage.style.setProperty('--tx', (10 * x).toFixed(2) + 'px');
+        stage.style.setProperty('--ty', (6 * y).toFixed(2) + 'px');
       });
-    }, {passive:true});
-    portrait.addEventListener('pointerleave', () => {
-      portrait.style.setProperty('--gaze-x','0px');
-      portrait.style.setProperty('--gaze-y','0px');
-      portraitDepth.style.setProperty('--head-x','0px');
-      portraitDepth.style.setProperty('--head-y','0px');
-      portraitDepth.style.setProperty('--head-turn','0deg');
-      portraitDepth.style.setProperty('--shadow-x','0px');
-      portraitDepth.style.setProperty('--rim-alpha','0.07');
-    });
+    }, {passive: true});
+    stage.addEventListener('pointerleave', reset);
+    stage.addEventListener('pointercancel', reset);
+    window.addEventListener('blur', reset);
+    motion.addEventListener('change', reset);
   }
-
-  const firstProject = document.querySelector('.outcome-card:first-child');
-  if (firstProject && !reduced && 'IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        firstProject.classList.add('is-entering');
-        reveal.disconnect();
-      }
-    }, {threshold:0.12});
-    reveal.observe(firstProject);
+  const form = document.querySelector('[data-lab] form');
+  if (form) {
+    const output = form.querySelector('output');
+    const result = {
+      ready: 'Passed: the environment and backup were verified, the restore completed, and the service health check passed.',
+      scope: 'Stopped before restore: this environment is outside the approved scope. No changes were made in the simulation.',
+      backup: 'Stopped before restore: the requested backup could not be verified. No substitute was selected.',
+      health: 'Verification failed: the restore completed, but the service did not pass its checks. Keep the incident open and investigate.'
+    };
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      output.textContent = result[form.elements.scenario.value] || 'Choose one of the available scenarios.';
+    });
+    form.addEventListener('reset', () => {output.textContent = 'Choose a scenario and run the checks.';});
   }
 })();
