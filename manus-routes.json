@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Arisht Jain \u2014 The Cluster Keeper"
+    },
+    {
+      "path": "/work/",
+      "title": "Field Notes \u2014 Arisht Jain"
+    },
+    {
+      "path": "/work/restore-automation/",
+      "title": "Self-Service Recovery \u2014 Arisht Jain"
+    },
+    {
+      "path": "/work/elk-gp3/",
+      "title": "ELK Storage Decision \u2014 Arisht Jain"
+    },
+    {
+      "path": "/work/eks-upgrades/",
+      "title": "EKS Change in Stages \u2014 Arisht Jain"
+    },
+    {
+      "path": "/toolkit/",
+      "title": "CNCF Kubestronaut \u2014 Arisht Jain"
+    },
+    {
+      "path": "/work/helm-delivery/",
+      "title": "Reliable Helm Delivery \u2014 Arisht Jain"
+    }
+  ]
+}
