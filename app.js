@@ -1,17 +1,22 @@
-(() => {
-  const form = document.querySelector('[data-lab] form');
-  if (form) {
-    const output = form.querySelector('output');
-    const result = {
-      ready: 'Passed: the environment and backup were verified, the restore completed, and the service health check passed.',
-      scope: 'Stopped before restore: this environment is outside the approved scope. No changes were made in the simulation.',
-      backup: 'Stopped before restore: the requested backup could not be verified. No substitute was selected.',
-      health: 'Verification failed: the restore completed, but the service did not pass its checks. Keep the incident open and investigate.'
-    };
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      output.textContent = result[form.elements.scenario.value] || 'Choose one of the available scenarios.';
-    });
-    form.addEventListener('reset', () => {output.textContent = 'Choose a scenario and run the checks.';});
-  }
-})();
+'use strict';
+
+const recovery = document.querySelector('form[data-recovery]');
+if (recovery) {
+  const status = recovery.querySelector('output');
+  const scenario = recovery.elements.namedItem('scenario');
+  const checks = new Map([
+    ['ready', ['pass', 'Passed. The target and backup were verified, the restore completed, and the service passed its health check.']],
+    ['scope', ['stop', 'Stopped before restore. This environment is outside the approved scope. No changes were made in the simulation.']],
+    ['backup', ['stop', 'Stopped before restore. The requested backup could not be verified. No replacement was selected.']],
+    ['health', ['stop', 'Verification failed. The restore completed, but the service did not pass its health check. Keep the incident open.']]
+  ]);
+  const setStatus = (state, message) => {
+    status.dataset.state = state;
+    status.textContent = message;
+  };
+  recovery.addEventListener('submit', (event) => {
+    event.preventDefault();
+    setStatus(...(checks.get(scenario.value) ?? ['', 'Choose an available scenario.']));
+  });
+  recovery.addEventListener('reset', () => setStatus('', 'Choose a scenario and run the checks.'));
+}

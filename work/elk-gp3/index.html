@@ -1,11 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f3eee4"><meta name="description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery, multi-cloud delivery and test design."><meta property="og:title" content="Engineering note | Abhijit Jain"><meta property="og:description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery, multi-cloud delivery and test design."><meta property="og:url" content="https://arisht.com/work/elk-gp3/"><title>Engineering note | Abhijit Jain</title><link rel="canonical" href="https://arisht.com/work/elk-gp3/"><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f6">
+<meta name="description" content="A field note on separating storage capacity from I/O when diagnosing Elasticsearch indexing lag.">
+<meta property="og:title" content="Engineering note | Abhijit Jain">
+<meta property="og:description" content="A field note on separating storage capacity from I/O when diagnosing Elasticsearch indexing lag.">
+<meta property="og:url" content="https://arisht.com/work/elk-gp3/"><title>Engineering note | Abhijit Jain</title>
+<link rel="canonical" href="https://arisht.com/work/elk-gp3/">
+<link rel="stylesheet" href="/styles.css">
+</head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="name" href="/">Abhijit Jain</a><nav aria-label="Main navigation"><a href="/work/" aria-current="location">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></nav></header>
+<header class="mast shell"><a class="brand" href="/">Abhijit Jain</a>
+<nav aria-label="Main navigation"><a href="/work/" aria-current="location">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
+</nav>
+</header>
 <main id="main" tabindex="-1">
-<article><header class="wrap inner casehead"><a class="back" href="/work/">All work</a><p class="kicker">Engineering note</p><h1>Measure the bottleneck before you scale.</h1><p class="lead">An Elasticsearch performance problem doesn’t tell you whether to add storage, change I/O settings or look elsewhere. The first job is to tell those apart.</p><figure class="process"><figcaption>Diagnostic workflow</figcaption><ol><li><small>Observe</small><strong>Measure workload</strong></li><li><small>Isolate</small><strong>Find the constraint</strong></li><li><small>Verify</small><strong>Change one variable</strong></li></ol></figure></header>
-<div class="wrap section method"><h2>What was at stake</h2><p>More capacity can mask the symptom while increasing cost. I/O, available space and incoming workload need separate measurements.</p></div>
-<div class="wrap section method"><h2>What I changed</h2><p>Treat capacity and I/O as separate decisions. Use gp3’s independently configurable settings only when the evidence points to storage throughput or IOPS.</p></div>
-<section id="test-design" class="wrap section method"><h2>Test design</h2><dl class="tests"><div><dt>Observe</dt><dd>Compare indexing lag, disk latency and queueing under the same workload.</dd></div><div><dt>Isolate</dt><dd>Check application and node pressure before changing the volume.</dd></div><div><dt>Verify</dt><dd>Change one variable and measure the same signals again.</dd></div></dl></section></article>
-<div class="wrap section next"><a href="/work/">See all case studies</a><a href="/work/restore-automation/">Read the disaster recovery case study</a></div></main>
-<footer class="wrap foot"><a href="/">Abhijit Jain</a><span>Platform engineer · Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></footer></body></html>
+<article>
+<header class="shell casehead"><a class="back textlink" href="/work/">All work</a>
+<p class="role">Engineering note</p>
+<h1>Measure the bottleneck before you scale.</h1>
+<p class="lead">A field note on separating storage capacity from I/O when diagnosing Elasticsearch indexing lag.</p>
+<p class="tools">Elasticsearch, Amazon EBS</p>
+</header>
+<figure class="shell process note"><figcaption>Diagnostic workflow</figcaption><ol>
+<li><span>Observe</span><strong>Measure workload</strong>
+</li>
+<li><span>Isolate</span><strong>Find the constraint</strong>
+</li>
+<li><span>Verify</span><strong>Change one variable</strong>
+</li></ol>
+</figure>
+<section class="shell panel">
+<h2>What was at stake</h2>
+<p>More capacity can mask the symptom while increasing cost. I/O, available space and incoming workload need separate measurements.</p>
+</section>
+<section class="shell panel">
+<h2>What I changed</h2>
+<p>Treat capacity and I/O as separate decisions. Use gp3’s independently configurable settings only when the evidence points to storage throughput or IOPS.</p>
+</section>
+<section class="shell panel" id="test-design">
+<h2>Test design</h2>
+<dl class="details"><div>
+<dt>Observe</dt>
+<dd>Compare indexing lag, disk latency and queueing under the same workload.</dd></div><div>
+<dt>Isolate</dt>
+<dd>Check application and node pressure before changing the volume.</dd></div><div>
+<dt>Verify</dt>
+<dd>Change one variable and measure the same signals again.</dd></div>
+</dl>
+</section>
+</article>
+<nav class="shell case-next" aria-label="More work"><a class="textlink" href="/work/">All work</a><a class="textlink" href="/work/restore-automation/">Disaster recovery</a>
+</nav>
+</main>
+<footer class="foot shell"><a class="brand" href="/">Abhijit Jain</a><span>Platform engineer in Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
+</footer>
+</body>
+</html>

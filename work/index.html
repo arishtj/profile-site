@@ -1,6 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f3eee4"><meta name="description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery, multi-cloud delivery and test design."><meta property="og:title" content="Selected Work | Abhijit Jain"><meta property="og:description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery, multi-cloud delivery and test design."><meta property="og:url" content="https://arisht.com/work/"><title>Selected Work | Abhijit Jain</title><link rel="canonical" href="https://arisht.com/work/"><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f6">
+<meta name="description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery and delivery across AWS and Alibaba Cloud.">
+<meta property="og:title" content="Work | Abhijit Jain">
+<meta property="og:description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery and delivery across AWS and Alibaba Cloud.">
+<meta property="og:url" content="https://arisht.com/work/"><title>Work | Abhijit Jain</title>
+<link rel="canonical" href="https://arisht.com/work/">
+<link rel="stylesheet" href="/styles.css">
+</head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="name" href="/">Abhijit Jain</a><nav aria-label="Main navigation"><a href="/work/" aria-current="page">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></nav></header>
-<main id="main" tabindex="-1"><section class="wrap inner"><p class="kicker">Selected work</p><h1>Keeping systems dependable as they grow.</h1><p class="lead">Three examples of how I handle change, recovery and delivery on production platforms.</p><div class="worklist"><a href="/work/eks-upgrades/"><span>Production EKS · Upgrades, capacity and rollout safety</span><strong>Keep critical services running through change.</strong><span class="work-call">Read case study</span></a><a href="/work/restore-automation/"><span>Disaster recovery · Vault, SonarQube and Nexus</span><strong>Give teams a recovery process they can actually use.</strong><span class="work-call">Read case study</span></a><a href="/work/helm-delivery/"><span>Multi-cloud delivery · AWS and Alibaba Cloud</span><strong>Ship reliably across cloud environments.</strong><span class="work-call">Read case study</span></a></div></section></main>
-<footer class="wrap foot"><a href="/">Abhijit Jain</a><span>Platform engineer · Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></footer></body></html>
+<header class="mast shell"><a class="brand" href="/">Abhijit Jain</a>
+<nav aria-label="Main navigation"><a href="/work/" aria-current="page">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<header class="shell subhead">
+<p class="role">Selected work</p>
+<h1>Keeping production dependable.</h1>
+<p class="lead">Three examples of the work I own: upgrades on live clusters, recovery under pressure, and reliable delivery across clouds.</p>
+</header>
+<section class="shell zone work-index" aria-label="Case studies"><div class="work-grid">
+<article class="work-card"><a href="/work/eks-upgrades/"><div class="work-art upgrade" aria-hidden="true"><svg viewBox="0 0 380 230" focusable="false"><g vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 110h133l67-56h180M0 131h143l67-56h170M0 152h154l67-56h159"/><path class="dim" d="M0 173h166l67-56h147M0 89h124l67-56h189"/><path d="M191 49h17v10h-17zM214 91h17v10h-17z" fill="currentColor" stroke="none"/></g></svg></div><div class="work-copy"><span class="category">Production Kubernetes</span>
+<h3>Keep services running through cluster upgrades.</h3>
+<p>On AWS EKS, I split compatibility, replacement capacity and application health into separate rollout checks. The team can stop at a failed check before it affects more workloads.</p><span class="read">Read case study</span></div></a>
+</article>
+<article class="work-card"><a href="/work/restore-automation/"><div class="work-art restore" aria-hidden="true"><svg viewBox="0 0 380 230" focusable="false"><g vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 55h111l42 43h227M0 108h83l61 61h92l65-72h79M0 161h61l76-76h94l63 68h86"/><path class="dim" d="M0 77h102l43 43h235M0 183h70l76-76h74l63 68h97"/><path d="M144 90h17v16h-17zM292 90h17v16h-17z" fill="currentColor" stroke="none"/></g></svg></div><div class="work-copy"><span class="category">Disaster recovery</span>
+<h3>Restore critical services with a process the team can run.</h3>
+<p>I automated restore workflows for Vault, SonarQube and Nexus, with separate checks for the target, the backup and whether the recovered service actually works.</p><span class="read">Read case study</span></div></a>
+</article>
+<article class="work-card"><a href="/work/helm-delivery/"><div class="work-art delivery" aria-hidden="true"><svg viewBox="0 0 380 230" focusable="false"><g vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 111h146l60-60h174M0 132h154l60 60h166M0 121h380"/><path class="dim" d="M0 93h135l60-60h185M0 150h146l60 60h174"/><path d="M135 113h20v16h-20zM244 43h20v16h-20zM244 184h20v16h-20z" fill="currentColor" stroke="none"/></g></svg></div><div class="work-copy"><span class="category">Multi-cloud delivery</span>
+<h3>Use the same release checks in two different clouds.</h3>
+<p>I standardized Helm packaging so teams could use consistent release checks and make each environment’s differences explicit.</p><span class="read">Read case study</span></div></a>
+</article></div>
+</section>
+<section class="shell note-line" aria-label="Engineering note"><span>Engineering note</span><a href="/work/elk-gp3/">Measure the bottleneck before you scale.</a>
+</section>
+</main>
+<footer class="foot shell"><a class="brand" href="/">Abhijit Jain</a><span>Platform engineer in Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
+</footer>
+</body>
+</html>

@@ -1,11 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f3eee4"><meta name="description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery, multi-cloud delivery and test design."><meta property="og:title" content="Production Kubernetes | Abhijit Jain"><meta property="og:description" content="Abhijit Jain, Hong Kong platform engineer. Production Kubernetes, disaster recovery, multi-cloud delivery and test design."><meta property="og:url" content="https://arisht.com/work/eks-upgrades/"><title>Production Kubernetes | Abhijit Jain</title><link rel="canonical" href="https://arisht.com/work/eks-upgrades/"><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f6">
+<meta name="description" content="On AWS EKS, I split compatibility, replacement capacity and application health into separate rollout checks. The team can stop at a failed check before it affects more workloads.">
+<meta property="og:title" content="Production Kubernetes | Abhijit Jain">
+<meta property="og:description" content="On AWS EKS, I split compatibility, replacement capacity and application health into separate rollout checks. The team can stop at a failed check before it affects more workloads.">
+<meta property="og:url" content="https://arisht.com/work/eks-upgrades/"><title>Production Kubernetes | Abhijit Jain</title>
+<link rel="canonical" href="https://arisht.com/work/eks-upgrades/">
+<link rel="stylesheet" href="/styles.css">
+</head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="name" href="/">Abhijit Jain</a><nav aria-label="Main navigation"><a href="/work/" aria-current="location">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></nav></header>
+<header class="mast shell"><a class="brand" href="/">Abhijit Jain</a>
+<nav aria-label="Main navigation"><a href="/work/" aria-current="location">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
+</nav>
+</header>
 <main id="main" tabindex="-1">
-<article><header class="wrap inner casehead"><a class="back" href="/work/">All work</a><p class="kicker">Production Kubernetes</p><h1>Change the platform without making it everyone else’s problem.</h1><p class="lead">I upgraded a live AWS Kubernetes platform while coordinating the dependencies that make an upgrade risky: cluster add-ons, autoscaling, node images and running workloads.</p><figure class="process"><figcaption>Production rollout gates</figcaption><ol><li><small>Before change</small><strong>Compatibility checks</strong></li><li><small>First batch</small><strong>Replace capacity</strong></li><li><small>Expand only if healthy</small><strong>Verify application</strong></li></ol></figure></header>
-<div class="wrap section method"><h2>What was at stake</h2><p>It’s not enough for the cluster to come back green. The applications have to keep serving, and the team needs to know what to do if a check fails.</p></div>
-<div class="wrap section method"><h2>What I changed</h2><p>I separated cluster compatibility, capacity replacement and application verification into different gates. That keeps the blast radius small and makes it clear where to stop.</p></div>
-<section id="test-design" class="wrap section method"><h2>Test design</h2><dl class="tests"><div><dt>Compatibility</dt><dd>Check deprecated APIs and add-on compatibility before touching the control plane.</dd></div><div><dt>Replacement capacity</dt><dd>Bring new nodes online and verify scheduling before removing the old pool.</dd></div><div><dt>Application health</dt><dd>Check readiness and a service-level signal. Stop advancing when either fails.</dd></div></dl></section></article>
-<div class="wrap section next"><a href="/work/">See all case studies</a><a href="/work/restore-automation/">Read the disaster recovery case study</a></div></main>
-<footer class="wrap foot"><a href="/">Abhijit Jain</a><span>Platform engineer · Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></footer></body></html>
+<article>
+<header class="shell casehead"><a class="back textlink" href="/work/">All work</a>
+<p class="role">Production Kubernetes</p>
+<h1>Upgrade a live Kubernetes platform without disrupting service.</h1>
+<p class="lead">On AWS EKS, I split compatibility, replacement capacity and application health into separate rollout checks. The team can stop at a failed check before it affects more workloads.</p>
+<p class="tools">AWS EKS, Terraform, Karpenter</p>
+</header>
+<figure class="shell process upgrade"><figcaption>Production rollout checks</figcaption><ol>
+<li><span>Before change</span><strong>Compatibility checks</strong>
+</li>
+<li><span>First batch</span><strong>Replace capacity</strong>
+</li>
+<li><span>Expand only if healthy</span><strong>Verify application</strong>
+</li></ol>
+</figure>
+<section class="shell panel">
+<h2>What was at stake</h2>
+<p>It’s not enough for the cluster to come back green. The applications have to keep serving, and the team needs to know what to do if a check fails.</p>
+</section>
+<section class="shell panel">
+<h2>What I changed</h2>
+<p>I separated cluster compatibility, capacity replacement and application verification into different gates. That keeps the blast radius small and makes it clear where to stop.</p>
+</section>
+<section class="shell panel" id="test-design">
+<h2>Test design</h2>
+<dl class="details"><div>
+<dt>Compatibility</dt>
+<dd>Check deprecated APIs and add-on compatibility before touching the control plane.</dd></div><div>
+<dt>Replacement capacity</dt>
+<dd>Bring new nodes online and verify scheduling before removing the old pool.</dd></div><div>
+<dt>Application health</dt>
+<dd>Check readiness and a service-level signal. Stop advancing when either fails.</dd></div>
+</dl>
+</section>
+</article>
+<nav class="shell case-next" aria-label="More work"><a class="textlink" href="/work/">All work</a><a class="textlink" href="/work/restore-automation/">Disaster recovery</a>
+</nav>
+</main>
+<footer class="foot shell"><a class="brand" href="/">Abhijit Jain</a><span>Platform engineer in Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
+</footer>
+</body>
+</html>
