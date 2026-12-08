@@ -2,11 +2,11 @@ const exhibit=document.querySelector('.exhibit');
 if(exhibit){
   const stage=exhibit.querySelector('.stage'), mount=exhibit.querySelector('.model-mount'), chapters=[...exhibit.querySelectorAll('.chapter')],tabs=[...exhibit.querySelectorAll('.station-nav a')];
   const mql=matchMedia('(prefers-reduced-motion: reduce)'), compact=matchMedia('(max-width: 780px)');
-  const mechanisms=[['Replace capacity','Capacity replaced'],['Test recovery','Recovery verified'],['Dispatch release','Release dispatched']];
+  const mechanisms=['Rotate capacity','Verify service','Promote release'];
   const phaseState=[
-    ['Replacement capacity is suspended above the free bay.','The replacement is in place. The old unit has moved out.'],
-    ['The backup is seated inside the recovery chamber.','The lock has turned and the verified cartridge is accessible.'],
-    ['One release package is ready on each target track.','The same versioned release has crossed both target gates.']
+    ['The standby pool is ready for rotation.','The standby pool is active and the original capacity has been retired.'],
+    ['The service is awaiting a health check.','The service has passed its health check.'],
+    ['One versioned release is ready for both environments.','The same version has cleared the promotion gate in both environments.']
   ];
   const op=exhibit.querySelector('.operate'),labellive=exhibit.querySelector('.model-status'),hint=exhibit.querySelector('.gesture');
   let active=-1,where=0,scene=null,epoch=0,frame=0,actions=[false,false,false],yaw=0,drag=null;
@@ -22,7 +22,7 @@ if(exhibit){
      refreshOp();labellive.textContent='';yaw=0;scene?.orbit(0,0);
     }
   }
-  function refreshOp(){op.textContent=actions[active]?'Reset model':mechanisms[active][0];op.setAttribute('aria-pressed',String(actions[active]));}
+  function refreshOp(){op.textContent=actions[active]?'Reset model':mechanisms[active];op.setAttribute('aria-pressed',String(actions[active]));}
   function queue(){if(!frame)frame=requestAnimationFrame(sync)}
   function gotoModel(i){scrollTo({top:Math.round(pos(i)),behavior:mql.matches?'instant':'smooth'})}
   tabs.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();gotoModel(i);}));

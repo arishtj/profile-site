@@ -44,7 +44,7 @@ function chassis(p,slot,tag){
  box(p,x,.91,0,2.48,.56,2.36,'shell',.10);
  box(p,x,1.17,0,2.29,.14,2.16,'rim',.035);
  for(const side of [-1,1]){box(p,x+side*.86,1.23,0,.10,.17,2.24,'steel');cyl(p,x+side*.86,1.42,.05,.057,.057,2.30,'pin','z');}
- label(p,x,.91,1.188,1.62,.28,'BAY '+tag,{sub:'',bg:'#244594',fg:'#e5e7dd'});
+ label(p,x,.91,1.188,1.62,.28,'POOL '+tag,{sub:'',bg:'#244594',fg:'#e5e7dd'});
 }
 function upgrade(){
  const root=new T.Group(),s=grp(root),moving=grp(root),old=grp(root);
@@ -55,9 +55,9 @@ function upgrade(){
   box(s,xx,2.7,-1.16,.09,3.69,.08,'pin');for(let i=0;i<6;i++)bolt(s,xx,1.22+i*.55,-1.18,.055);
  }
  box(s,0,4.71,-1.43,6.01,.48,.54,'blue',.075);box(s,0,4.75,-1.12,5.65,.10,.11,'pin');
- label(s,-.25,4.72,-1.14,1.49,.24,'CHANGE / 01',{sub:'',bg:'#284ca3',fg:'#e8e6d7'});
+ label(s,-.25,4.72,-1.14,1.49,.24,'CLUSTER CAPACITY',{sub:'',bg:'#284ca3',fg:'#e8e6d7'});
  rack(old,-1.34,1.35,0,1.98,2.18,1.84);
- label(old,-1.35,2.81,1.13,1.11,.35,'A / 01',{sub:'',bg:'#dedfd5',fg:'#162e50'});
+ label(old,-1.35,2.81,1.13,1.11,.35,'CURRENT GEN',{sub:'',bg:'#dedfd5',fg:'#162e50'});
  const trolley=grp(moving,1.34,0,0);
  box(trolley,0,4.78,-1.36,.77,.53,.79,'dark',.085);
  box(trolley,0,4.71,-.57,.31,.27,1.65,'shell',.045);
@@ -66,7 +66,7 @@ function upgrade(){
  box(trolley,0,4.69,.03,1.04,.16,.2,'dark',.035);
  rack(carriage,0,0,0,1.98,1.65,1.84,'blue');
  panel(carriage,0,1.36,.99,2.02,.65,.14,'orange');
- label(carriage,-.09,1.39,1.178,1.12,.32,'B / 02',{sub:'',bg:'#ed542a',fg:'#172833'});
+ label(carriage,-.09,1.39,1.178,1.12,.32,'NEW GEN',{sub:'',bg:'#ed542a',fg:'#172833'});
  stripe(carriage,.62,1.42,1.172,2);
  for(const side of [-1,1])box(carriage,side*.40,1.82,.03,.11,.28,.15,'steel',.02);
  hose(s,[[-2.65,.79,.55],[-3.04,.71,.68],[-3.12,.78,-.9],[-2.87,1.32,-1.25]],.083,'rubber');
@@ -92,7 +92,7 @@ function restore(){
  tray.position.set(0,2.43,1.25);
  cyl(tray,0,0,0,1.09,1.09,.26,'orange','z',40);cyl(tray,0,0,.16,.87,.87,.09,'shell','z',40);
  for(const yy of [-.52,.52])box(tray,0,yy,.24,.98,.13,.15,'pale',.035);
- label(tray,0,0,.216,1.16,.45,'RESTORE',{sub:'VERIFY BEFORE RELEASE',bg:'#2f4d9f',fg:'#fff0d6'});
+ label(tray,0,0,.216,1.16,.45,'SERVICE',{sub:'HEALTH CHECK',bg:'#2f4d9f',fg:'#fff0d6'});
  box(s,-2.04,2.12,-.31,.50,1.77,1.2,'dark',.09);box(s,-2.03,2.15,.33,.53,1.96,.20,'shell',.06);
  for(let i=0;i<4;i++)box(s,-2.03,1.54+i*.22,.455,.30,.07,.08,'rim');
  hose(s,[[-2.0,1.45,-.40],[-2.51,1.04,-.50],[-2.58,.76,.26],[-1.1,.81,.36]],.10,'rubber');
@@ -115,11 +115,11 @@ function deliver(){
    for(let i=0;i<4;i++)box(s,x,1.34+i*.32,z+zz+(zz>0?.16:-.16),.37,.064,.08,'rim');
   }
   box(s,x,high+.42,z,.72,.61,1.51,'shell',.09);
-  label(s,x,high+.43,z+.765,.57,.42,end<0?'A':'B',{sub:'',bg:'#284996',fg:'#e8ebdc'});
+  label(s,x,high+.43,z+.765,.57,.42,end<0?'ENV A':'ENV B',{sub:'',bg:'#284996',fg:'#e8ebdc'});
  }
  function payload(p){box(p,0,0,0,1.53,.36,.90,'dark',.055);box(p,0,.52,0,1.24,.73,.77,'orange',.075);
    for(const x of [-.42,.42])box(p,x,.52,0,.085,.77,.82,'dark',.016);
-   label(p,0,.55,.392,.64,.28,'PKG',{sub:'',bg:'#ef5a2b',fg:'#182e42'});}
+   label(p,0,.55,.392,.64,.28,'RELEASE',{sub:'',bg:'#ef5a2b',fg:'#182e42'});}
  payload(cart);payload(other);for(let i=0;i<6;i++)box(s,-.83+i*.32,.69,2.28,.17,.09,.05,'white');
  return {root,static:s,groups:[cart,other],anim(u){cart.position.set(-.6-2.35*T.MathUtils.smoothstep(u,.05,.85),1.28,-.84);
  other.position.set(.52+2.43*T.MathUtils.smoothstep(u,.22,.99),1.28,.84);},target:[0,1.9,.1],span:7.65};

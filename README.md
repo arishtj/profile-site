@@ -1,7 +1,8 @@
 # Abhijit Jain · Platform engineering portfolio
 
-Operating Models is a small interactive exhibition about three production decisions:
-replacing Kubernetes capacity, proving a recovery, and releasing to two clouds.
+The portfolio leads with three areas of platform ownership: multi-cloud Kubernetes,
+production reliability and software delivery. Each interactive model demonstrates
+one operating decision; capability pages and project evidence sit behind it.
 The models are original procedural assemblies. Scrolling moves between them; each
 model has a specific operation and direct links to the underlying engineering work.
 
