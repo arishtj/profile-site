@@ -75,11 +75,12 @@ p{max-width:60ch}
 @media(prefers-reduced-motion:reduce){.portrait-object{transform:none!important;transition:none!important;will-change:auto}}
 
 /* Keep product marks with the work they support, not in the portrait. */
-.stack-band{border-top:1px solid var(--line);padding:25px 0 32px;display:grid;grid-template-columns:minmax(150px,.70fr) 2fr;gap:16px 24px;align-items:center}
-.stack-band h2{font-size:.98rem;font-weight:650;letter-spacing:0;color:var(--muted);line-height:1.3}
-.stack-band ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;list-style:none;margin:0;padding:0}
-.stack-band a{display:flex;align-items:center;gap:12px;min-height:54px;text-decoration:none;font-weight:650;line-height:1.2}
-.stack-band a:hover .stack-name,.stack-band a:focus-visible .stack-name{text-decoration:underline;text-underline-offset:.25em}
-.stack-band img{display:block;flex:none;width:37px;height:37px;object-fit:contain}
-.stack-band .stack-detail{display:block;font-size:.78rem;color:var(--muted);font-weight:450;margin-top:4px}
-@media(max-width:670px){.stack-band{grid-template-columns:1fr;gap:15px;padding:20px 0 26px}.stack-band ul{gap:13px}.stack-band a{align-items:flex-start;flex-direction:column;gap:8px;font-size:.91rem}.stack-band img{width:33px;height:33px}.stack-band .stack-detail{display:none}}
+/* A quiet index of the tools behind the case studies. */
+.tech-stack{display:grid;grid-template-columns:repeat(9,max-content);justify-content:space-between;column-gap:10px;row-gap:2px;list-style:none;padding:0 0 21px;margin-block:0}
+.tech-stack a{display:flex;align-items:center;gap:7px;min-height:44px;padding-inline:2px;color:var(--muted);font-size:.82rem;font-weight:550;line-height:1.2;text-decoration:none;white-space:nowrap}
+.tech-stack img{display:block;flex:none;width:20px;height:20px;object-fit:contain}
+.tech-stack a:is(:hover,:focus-visible){color:var(--ink)}
+.tech-stack a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:1030px){.tech-stack{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:7px;padding-bottom:19px}.tech-stack a{gap:8px;white-space:normal}}
+@media(max-width:390px){.tech-stack a{font-size:.755rem;gap:5px;padding-inline:0}.tech-stack img{width:17px;height:17px}}
+@media(max-width:375px){.tech-stack a{font-size:.7rem;gap:4px;white-space:normal}.tech-stack img{width:15px;height:15px}}
