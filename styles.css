@@ -73,3 +73,13 @@ p{max-width:60ch}
 @media(max-width:920px){.wrap{width:calc(100% - 66px)}.hero{padding-block:62px;gap:30px}.wide{display:none}}
 @media(max-width:670px){.wrap{width:calc(100% - 36px)}.mast{padding-block:10px;gap:10px}.mast nav{gap:13px}.mast nav a{font-size:.83rem}.mast .name{font-size:1rem}.hero,.method,.lab{grid-template-columns:1fr}.hero{padding-block:42px 54px;gap:29px}.portrait-stage{max-width:420px;width:100%;justify-self:center;aspect-ratio:1/1.02}.hero h1{max-width:14ch}.lead{margin-top:16px}.actions{margin-top:23px}.section{padding-block:30px}.inner{padding-block:45px}.back{margin-bottom:27px}.process ol{grid-template-columns:1fr}.process li{padding:11px 14px}.process{margin-top:26px}.worklist a{grid-template-columns:1fr;row-gap:4px}.worklist span:first-child{margin:0}.worklist .work-call{margin-top:4px}.foot{flex-wrap:wrap;gap:1px 14px;margin-top:22px}.foot span{order:3;width:100%}.skills>div,.tests>div{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.portrait-object{transform:none!important;transition:none!important;will-change:auto}}
+
+/* Keep product marks with the work they support, not in the portrait. */
+.stack-band{border-top:1px solid var(--line);padding:25px 0 32px;display:grid;grid-template-columns:minmax(150px,.70fr) 2fr;gap:16px 24px;align-items:center}
+.stack-band h2{font-size:.98rem;font-weight:650;letter-spacing:0;color:var(--muted);line-height:1.3}
+.stack-band ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;list-style:none;margin:0;padding:0}
+.stack-band a{display:flex;align-items:center;gap:12px;min-height:54px;text-decoration:none;font-weight:650;line-height:1.2}
+.stack-band a:hover .stack-name,.stack-band a:focus-visible .stack-name{text-decoration:underline;text-underline-offset:.25em}
+.stack-band img{display:block;flex:none;width:37px;height:37px;object-fit:contain}
+.stack-band .stack-detail{display:block;font-size:.78rem;color:var(--muted);font-weight:450;margin-top:4px}
+@media(max-width:670px){.stack-band{grid-template-columns:1fr;gap:15px;padding:20px 0 26px}.stack-band ul{gap:13px}.stack-band a{align-items:flex-start;flex-direction:column;gap:8px;font-size:.91rem}.stack-band img{width:33px;height:33px}.stack-band .stack-detail{display:none}}
