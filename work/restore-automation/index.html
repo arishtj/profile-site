@@ -1,30 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f1f4f6">
-<meta name="description" content="I automated restore workflows for Vault, SonarQube and Nexus, with separate checks for the target, the backup and whether the recovered service actually works.">
-<meta property="og:title" content="Disaster recovery | Abhijit Jain">
-<meta property="og:description" content="I automated restore workflows for Vault, SonarQube and Nexus, with separate checks for the target, the backup and whether the recovered service actually works.">
-<meta property="og:url" content="https://arisht.com/work/restore-automation/"><title>Disaster recovery | Abhijit Jain</title>
-<link rel="canonical" href="https://arisht.com/work/restore-automation/">
-<link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
-</head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="mast shell"><a class="brand" href="/">Abhijit Jain</a>
-<nav aria-label="Main navigation"><a href="/work/" aria-current="location">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
-</nav>
-</header>
-<main id="main" tabindex="-1">
-<article>
-<header class="shell casehead"><a class="back textlink" href="/work/">All work</a>
-<p class="role">Disaster recovery</p>
-<h1>Make recovery something the team can run and trust.</h1>
-<p class="lead">I automated restore workflows for Vault, SonarQube and Nexus, with separate checks for the target, the backup and whether the recovered service actually works.</p>
-<p class="tools">Argo Workflows, Vault, SonarQube, Nexus</p>
-</header>
-<figure class="shell process restore"><figcaption>Recovery checks</figcaption><ol>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeeee6"><meta name="description" content="I automated restore workflows for Vault, SonarQube and Nexus, with separate checks for the target, the backup and whether the recovered service actually works."><meta property="og:title" content="Disaster recovery | Abhijit Jain"><meta property="og:description" content="I automated restore workflows for Vault, SonarQube and Nexus, with separate checks for the target, the backup and whether the recovered service actually works."><meta property="og:url" content="https://arisht.com/work/restore-automation/"><title>Disaster recovery | Abhijit Jain</title><link rel="canonical" href="https://arisht.com/work/restore-automation/"><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 29"><path d="M1 27 11 2h7l9 25h-7l-2-6H9l-2 6Zm10-12h5l-2-7Z" fill="currentColor"/><path d="M29 2h6v19c0 4-3 7-9 7h-3v-5h3c2 0 3-1 3-3Z" fill="currentColor"/></svg><span>Abhijit Jain</span></a><span class="mast-role">Platform engineer<span class="dot-sep"> / </span>Hong Kong</span><nav aria-label="Main navigation"><a href="/work/" aria-current="page">Work index</a><a href="/toolkit/" >Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></nav></header><main id="main" tabindex="-1"><article><header class="case-hero wrapper"><div><a class="back" href="/work/">Work index</a><div class="folio"><span>02</span> / Disaster recovery</div><h1>Know the service is back.</h1><p>I automated restore workflows for Vault, SonarQube and Nexus, with separate checks for the target, the backup and whether the recovered service actually works.</p><div class="case-stack marks"><span><img width="16" height="16" alt="" src="/assets/stack-argo.svg">Argo Workflows</span><span>Vault</span><span>SonarQube</span><span>Nexus</span></div></div><div class="case-model"><img class="model-poster " src="/assets/model-02.webp" width="1200" height="940" alt="" draggable="false"></div></header><div class="wrapper story"><figure class="process restore"><figcaption>Recovery checks</figcaption><ol>
 <li><span>Authorize</span><strong>Confirm target</strong>
 </li>
 <li><span>Restore</span><strong>Use known backup</strong>
@@ -32,15 +6,15 @@
 <li><span>Verify</span><strong>Exercise service</strong>
 </li></ol>
 </figure>
-<section class="shell panel">
+<section class="story-section">
 <h2>What was at stake</h2>
 <p>During a failure, a team needs a known restore point, the right permissions and a way to tell that the service actually works again. A successful job alone can’t answer that.</p>
 </section>
-<section class="shell panel">
+<section class="story-section">
 <h2>What I changed</h2>
 <p>Make the repeatable parts automatic and keep the consequential choice visible: which environment and backup to use. Verify application health separately from the restore job.</p>
 </section>
-<section class="shell panel" id="test-design">
+<section class="story-section" id="test-design">
 <h2>Test design</h2>
 <dl class="details"><div>
 <dt>Wrong target</dt>
@@ -51,18 +25,12 @@
 <dd>Report that restore finished but service verification failed.</dd></div>
 </dl>
 </section>
-<section class="shell panel lab" aria-labelledby="lab-title"><div>
+<section class="story-section lab" aria-labelledby="lab-title"><div>
 <h2 id="lab-title">Try the recovery checks</h2>
 <p>A simulation. No live system is connected.</p></div>
 <form data-recovery><label for="scenario">Scenario</label><select id="scenario" name="scenario"><option value="ready">Healthy restore</option><option value="scope">Wrong environment</option><option value="backup">Backup missing</option><option value="health">Service remains unhealthy</option></select><div class="actions"><button class="button" type="submit">Run checks</button><button class="textlink" type="reset">Reset</button></div><output role="status" for="scenario">Choose a scenario and run the checks.</output><noscript>
 <p>The simulation requires JavaScript. See Test design above for the checks.</p></noscript>
 </form>
 </section>
-</article>
-<nav class="shell case-next" aria-label="More work"><a class="textlink" href="/work/">All work</a><a class="textlink" href="/work/eks-upgrades/">Production Kubernetes</a>
-</nav>
-</main>
-<footer class="foot shell"><a class="brand" href="/">Abhijit Jain</a><span>Platform engineer in Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
-</footer>
-</body>
-</html>
+</div></article><div class="wrapper"><nav class="case-next" aria-label="More work"><a class="textlink" href="/work/">All work</a><a class="textlink" href="/work/eks-upgrades/">Production Kubernetes</a>
+</nav></div></main><footer class="foot wrapper" id="contact"><div><a class="brand" href="/">Abhijit Jain</a><p>Platform engineer, Hong Kong</p></div><a href="https://www.linkedin.com/in/arisht-jain/">Connect on LinkedIn</a></footer></body></html>

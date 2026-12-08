@@ -1,9 +1,21 @@
 # Abhijit Jain · Platform engineering portfolio
 
-Seven static HTML pages, one shared stylesheet, and a small script for the existing recovery simulation. No framework, third-party runtime requests, portrait, or canvas. Manrope is self-hosted under the included SIL Open Font License.
+Operating Models is a small interactive exhibition about three production decisions:
+replacing Kubernetes capacity, proving a recovery, and releasing to two clouds.
+The models are original procedural assemblies. Scrolling moves between them; each
+model has a specific operation and direct links to the underlying engineering work.
 
-`python3 -m http.server 8000` from the repository root is sufficient for a local preview. `npm install puppeteer` in a disposable workspace and set `PUPPETEER_MODULE` if needed to run the browser checks in `tests/site.cjs`. The checks can target the live site via `BASE_URL`.
+Seven static routes; no runtime API or analytics. Three.js and Manrope are served
+locally with their licenses. Native scrolling, keyboard and touch controls, and still
+plates for reduced motion, data saving and browsers without WebGL2. The site and case
+links also work without JavaScript.
 
-## Design references
+Run `python3 -m http.server 8000` from the repository root for a local preview.
+Run `node tests/site.cjs` with Puppeteer installed (or set `PUPPETEER_MODULE` to an
+installed copy). Set `BASE_URL` to verify a hosted copy, `CHROME_BIN` for a local
+Chrome binary and `SHOTS` to collect screenshots. The browser checks cover all
+seven routes, the original recovery lab, and actual rendered motion.
 
-I compared Brittany Chiang (scanable role and project evidence), Rauno Freiberg (restrained interaction), Bruno Simon (medium as work sample, best for creative dev), Josh Comeau (explain engineering decisions by showing them), and Emil Kowalski (work links close to the introduction). Brittany’s role-first project structure was the best fit; this is an independent design and implementation using original vector illustrations. Existing public route and case-study anchors are preserved.
+The design takes its cue from [ITom](https://itomdev.com/): travel through one
+continuous space and let an interaction reveal the work. The artwork, code and
+interaction concept are independent.

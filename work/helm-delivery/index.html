@@ -1,30 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f1f4f6">
-<meta name="description" content="I standardized Helm packaging so teams could use consistent release checks and make each environment’s differences explicit.">
-<meta property="og:title" content="Multi-cloud delivery | Abhijit Jain">
-<meta property="og:description" content="I standardized Helm packaging so teams could use consistent release checks and make each environment’s differences explicit.">
-<meta property="og:url" content="https://arisht.com/work/helm-delivery/"><title>Multi-cloud delivery | Abhijit Jain</title>
-<link rel="canonical" href="https://arisht.com/work/helm-delivery/">
-<link rel="stylesheet" href="/styles.css">
-</head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="mast shell"><a class="brand" href="/">Abhijit Jain</a>
-<nav aria-label="Main navigation"><a href="/work/" aria-current="location">Work</a><a href="/toolkit/">Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
-</nav>
-</header>
-<main id="main" tabindex="-1">
-<article>
-<header class="shell casehead"><a class="back textlink" href="/work/">All work</a>
-<p class="role">Multi-cloud delivery</p>
-<h1>Make releases repeatable across AWS and Alibaba Cloud.</h1>
-<p class="lead">I standardized Helm packaging so teams could use consistent release checks and make each environment’s differences explicit.</p>
-<p class="tools">Helm, AWS EKS, Alibaba Cloud</p>
-</header>
-<figure class="shell process delivery"><figcaption>Release checks</figcaption><ol>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeeee6"><meta name="description" content="I standardized Helm packaging so teams could use consistent release checks and make each environment’s differences explicit."><meta property="og:title" content="Multi-cloud delivery | Abhijit Jain"><meta property="og:description" content="I standardized Helm packaging so teams could use consistent release checks and make each environment’s differences explicit."><meta property="og:url" content="https://arisht.com/work/helm-delivery/"><title>Multi-cloud delivery | Abhijit Jain</title><link rel="canonical" href="https://arisht.com/work/helm-delivery/"><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 29"><path d="M1 27 11 2h7l9 25h-7l-2-6H9l-2 6Zm10-12h5l-2-7Z" fill="currentColor"/><path d="M29 2h6v19c0 4-3 7-9 7h-3v-5h3c2 0 3-1 3-3Z" fill="currentColor"/></svg><span>Abhijit Jain</span></a><span class="mast-role">Platform engineer<span class="dot-sep"> / </span>Hong Kong</span><nav aria-label="Main navigation"><a href="/work/" aria-current="page">Work index</a><a href="/toolkit/" >Skills</a><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a></nav></header><main id="main" tabindex="-1"><article><header class="case-hero wrapper"><div><a class="back" href="/work/">Work index</a><div class="folio"><span>03</span> / Multi-cloud delivery</div><h1>One release. Two clouds.</h1><p>I standardized Helm packaging so teams could use consistent release checks and make each environment’s differences explicit.</p><div class="case-stack marks"><span><img width="16" height="16" alt="" src="/assets/stack-helm.svg">Helm</span><span><img width="16" height="16" alt="" src="/assets/stack-argo.svg">Argo CD</span><span><img width="16" height="16" alt="" src="/assets/aws.svg">AWS</span><span><img width="16" height="16" alt="" src="/assets/stack-alibabacloud.svg">Alibaba Cloud</span></div></div><div class="case-model"><img class="model-poster " src="/assets/model-03.webp" width="1200" height="940" alt="" draggable="false"></div></header><div class="wrapper story"><figure class="process delivery"><figcaption>Release checks</figcaption><ol>
 <li><span>One package</span><strong>Versioned Helm chart</strong>
 </li>
 <li><span>Target-specific inputs</span><strong>AWS or Alibaba</strong>
@@ -32,15 +6,15 @@
 <li><span>Same standard</span><strong>Verify rollout</strong>
 </li></ol>
 </figure>
-<section class="shell panel">
+<section class="story-section">
 <h2>What was at stake</h2>
 <p>The more environments a team supports, the more it needs a predictable release process. Copying one environment’s settings into another is not that process.</p>
 </section>
-<section class="shell panel">
+<section class="story-section">
 <h2>What I changed</h2>
 <p>Keep the package and release checks consistent, put provider differences in explicit configuration, and check the rendered manifests against the intended target before applying them.</p>
 </section>
-<section class="shell panel" id="test-design">
+<section class="story-section" id="test-design">
 <h2>Test design</h2>
 <dl class="details"><div>
 <dt>Target validation</dt>
@@ -51,11 +25,5 @@
 <dd>Check the workload in the target environment, not just the pipeline status.</dd></div>
 </dl>
 </section>
-</article>
-<nav class="shell case-next" aria-label="More work"><a class="textlink" href="/work/">All work</a><a class="textlink" href="/work/restore-automation/">Disaster recovery</a>
-</nav>
-</main>
-<footer class="foot shell"><a class="brand" href="/">Abhijit Jain</a><span>Platform engineer in Hong Kong</span><a href="https://www.linkedin.com/in/arisht-jain/">LinkedIn</a>
-</footer>
-</body>
-</html>
+</div></article><div class="wrapper"><nav class="case-next" aria-label="More work"><a class="textlink" href="/work/">All work</a><a class="textlink" href="/work/restore-automation/">Disaster recovery</a>
+</nav></div></main><footer class="foot wrapper" id="contact"><div><a class="brand" href="/">Abhijit Jain</a><p>Platform engineer, Hong Kong</p></div><a href="https://www.linkedin.com/in/arisht-jain/">Connect on LinkedIn</a></footer></body></html>
